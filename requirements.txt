@@ -1,0 +1,7 @@
+dash>=2.10
+dash-bootstrap-components>=1.5.0
+pandas>=2.0
+gunicorn>=23.0.0
+ridgeplot<=0.2.0
+pyyaml>=6.0
+scikit-learn>=1.2.0
