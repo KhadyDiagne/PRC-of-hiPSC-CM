@@ -1,0 +1,13 @@
+# Manually identified mislabeled beats
+# Format: cohort -> record_id -> list of {sample, true_label}
+
+ubc_registry:
+
+  AC5137:
+    - sample: 98819932
+      true_label: V
+
+  AK5283:
+    - sample: 47364
+      true_label: V
+

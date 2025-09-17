@@ -5,3 +5,5 @@ gunicorn>=23.0.0
 ridgeplot<=0.2.0
 pyyaml>=6.0
 scikit-learn>=1.2.0
+wfdb>=4.1.2
+kaleido>=1.0.0
