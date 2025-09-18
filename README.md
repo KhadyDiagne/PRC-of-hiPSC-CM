@@ -51,13 +51,17 @@ Running these scripts will generate figures in
 ```
 
 ## Paci 2020 ionic model - (Fig. 4)
+Scripts to run the model in MATLAB and obtain data for plotting are stored in
+```bash
+/ionic_model/scripts_matlab/
+```
 Simulation of Paci 2020 ionic model data is stored in 
 ```bash
 /ionic_model/data/
 ```
 Scripts to reproduce Figure 4 are stored in
 ```bash
-/ionic_model/scripts/
+/ionic_model/scripts_python/
 ```
 Running these scripts will generate figures in
 ```bash
