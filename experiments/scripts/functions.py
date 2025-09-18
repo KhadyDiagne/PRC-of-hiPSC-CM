@@ -3,7 +3,7 @@
 """
 Created on Wed Jul  9 15:40:02 2025
 
-@author: khady
+@author: Khady Diagne
 """
 import sys
 import numpy as np
@@ -16,10 +16,7 @@ import plotly.graph_objects as go
 import plotly.io as pio
 pio.renderers.default = "png"
 
-# Add the directory where the script is located
-script_path = '/Users/khady/Documents/SCHOOL/PYTHON/ENTCHEVA - GWU/SCRIPTS '
-sys.path.append(script_path)
-from gwu_functions import (format_GWU, rois_CL,)   
+from exp_data_functions import (format_GWU, rois_CL,)   
 
 def process_exp(path, file):
     handle = path+file
@@ -29,7 +26,6 @@ def process_exp(path, file):
     HEK_ROI = df_OG.columns[-2]
     CM_ROI = df_OG.columns[-1]
     df = format_GWU(df_OG, HEK_ROI, CM_ROI)
-    # df = format_GWU_M(df_OG, HEK_ROI, CM_ROI, nroll=5)
     
     print('Experiment length for {} is {} seconds'.format(file, df.index[-1]))
     
