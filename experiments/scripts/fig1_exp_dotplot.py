@@ -3,7 +3,7 @@
 """
 Created on Thu Jul 17 19:14:16 2025
 
-@author: khady
+@author: Khady Diagne
 """
 
 #%% Imports
