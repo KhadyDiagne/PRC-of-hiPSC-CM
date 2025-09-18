@@ -18,15 +18,13 @@ pio.renderers.default = "png"
 import sys
 import os
 
-# Add the path to the 'utils' folder
-sys.path.append(os.path.join(os.path.dirname(__file__), 'utils'))
 
 from functions import prc_2025, prc  # replace with actual function name
 
 
 #%% Load Data
 
-with open('../trace.pkl', 'rb') as f:
+with open('../data/trace.pkl', 'rb') as f:
     tr = pickle.load(f)
     
 trace = tr['df']
