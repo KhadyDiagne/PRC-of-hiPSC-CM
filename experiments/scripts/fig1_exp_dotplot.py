@@ -20,17 +20,11 @@ pio.renderers.default = "png"
 
 from functions import (parasystole_cl, ps_dotplot, phase_to_time, 
                        run_forced_oscill, get_period)
-# Add the directory where the script is located
-script_path = '/Users/khady/Documents/SCHOOL/PYTHON/ENTCHEVA - GWU/SCRIPTS '
-sys.path.append(script_path)
-from gwu_functions import (format_GWU, rois_CL,)   
+from exp_data_functions import (format_GWU, rois_CL,)   
 
 #%% Load Data
-path = '/Users/khady/Documents/SCHOOL/PYTHON/ENTCHEVA - GWU/DATA/2023-08-29/DATA/'
-# path = '/Users/khady/Documents/SCHOOL/PhD/LABS/ENTCHEVA/MP/100124/pair 1/'
+path = '../data/'
 
-# file = 'C5_ps_R_1.12.txt'
-# tau_exp = 1.2
 file = 'C5_entrain_10ms_2.txt'
 tau_exp = 0.66
 handle = path + file
@@ -40,7 +34,6 @@ df_OG = pd.read_csv(handle, sep='\t', encoding='utf_16_le')
 HEK_ROI = df_OG.columns[-2]
 CM_ROI = df_OG.columns[-1]
 df = format_GWU(df_OG, HEK_ROI, CM_ROI)
-# df = format_GWU_M(df_OG, HEK_ROI, CM_ROI, nroll=5)
 
 print('Experiment length for {} is {} seconds'.format(file, df.index[-1]))
 
@@ -110,9 +103,6 @@ df_ps['color'] = [color_map[k] for k in df_ps['Type']]
 df_beats['color'] = [color_map[k] for k in df_beats['Type']]
 #%% Select Plotting Params
 t_plot =7
-
-
-
 params = {'title': '',
           'N:M': '',
           # 'xlim_exp': [505, 505+t_plot], 
