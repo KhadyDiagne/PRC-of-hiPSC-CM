@@ -8,7 +8,7 @@ Install dependencies with:
 pip install -r requirements.txt
 ```
 
-## Experiments - (Fig.1)
+## Experiments - (Fig. 1)
 Experimental data is stored in 
 ```bash
 /experiments/data/
@@ -22,7 +22,7 @@ Running these scripts will generate figures in
 /experiments/figures/
 ```
 
-## Clinical - (Fig.2)
+## Clinical - (Fig. 2)
 Clinical data is stored in
 ```bash
 /clinical/data/ubc_registry/
@@ -36,7 +36,7 @@ Running these scripts will generate figures in
 /clinical/figures/
 ```
 
-## Return Maps - (Fig.3)
+## Return Maps - (Fig. 3)
 Simulation of return maps data is stored in
 ```bash
 /return_maps/fig3_data/
@@ -50,7 +50,7 @@ Running these scripts will generate figures in
 /return_maps/figures/
 ```
 
-## Paci 2020 ionic model - (Fig.4)
+## Paci 2020 ionic model - (Fig. 4)
 Simulation of Paci 2020 ionic model data is stored in 
 ```bash
 /ionic_model/data/
