@@ -15,12 +15,12 @@ import matplotlib.pyplot as plt
 import plotly.io as pio
 pio.renderers.default = "png"
 
-from clean_functions import (format_GWU, rois_CL, ibi_labels, extract_prc, plot_ibi, plot_prc)
+from exp_data_functions import (format_GWU, rois_CL, ibi_labels, extract_prc, plot_ibi, plot_prc)
 
 
 #%% Load Data
 
-path = '/Users/khady/Documents/SCHOOL/PhD/LABS/BUB /WRITING/PAPERS/GWU/GitHub/experiments/data_raw/'
+path = '../data/'
 file = 'C5_10ms_2.txt'
 
 handle = path + file
