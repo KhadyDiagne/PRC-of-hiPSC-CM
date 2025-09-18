@@ -20,10 +20,8 @@ pio.renderers.default = "png"
 
 from functions import (parasystole_cl, ps_dotplot, phase_to_time, 
                        run_forced_oscill, get_period, process_exp)
-# Add the directory where the script is located
-script_path = '/Users/khady/Documents/SCHOOL/PYTHON/ENTCHEVA - GWU/SCRIPTS '
-sys.path.append(script_path)
-from gwu_functions import (format_GWU, rois_CL,)   
+
+from exp_data_functions import (format_GWU, rois_CL,)   
 
 #%% Load Data
 
