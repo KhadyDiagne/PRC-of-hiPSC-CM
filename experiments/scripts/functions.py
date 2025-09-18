@@ -30,7 +30,7 @@ def process_exp(path, file):
     print('Experiment length for {} is {} seconds'.format(file, df.index[-1]))
     
     #% Get CLs
-    df_CL, df_tCL = rois_CL(df, thold = 1, r = 0.5, delay = 70, APD_pct = 0.8, n_avg = 2)
+    df_CL, df_tCL = rois_CL(df, thold = 1, r = 0.5, delay = 70, n_avg = 2)
     return df, df_CL, df_tCL
 
 
@@ -447,7 +447,7 @@ def phase_to_time(phis, tau, te):
 
 def get_phis(df_tCL, df_CL, te):
     df = pd.DataFrame({'N': df_tCL['HEK stim'],
-                       'V': df_tCL['smooth CM']})
+                       'V': df_tCL['CM']})
     phis = []
     t_stim = []
     cl_stim = []

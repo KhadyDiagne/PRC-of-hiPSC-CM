@@ -3,27 +3,24 @@
 """
 Created on Mon Jul 14 11:36:25 2025
 
-@author: khady
+@author: Khady Diagne
 """
 
 import numpy as np
-import pandas as pd
-import os
+
 import pickle
 import plotly.graph_objects as go
 import plotly.express as px
 cols = px.colors.qualitative.Plotly
 from plotly.subplots import make_subplots
-from functions import (run_forced_oscill, poincare,plot_exp_v_th_prc, th_prc, get_phis)
+from functions import (th_prc, run_forced_oscill)
 
 
 #%% Load Data
-path = './fig3_data/'
+path = '../data/'
 with open(path+'exp_data.pkl', 'rb') as f:
-    data_dict = pickle.load(f)
+    data_dict = pickle.load(f) #obtained from get_phis() in functions.py
 
-
-#%% Th vs Exp PRC
 
 #%% Init Fig
 # Define the figure with a grid layout
@@ -195,5 +192,5 @@ title_font=dict(size=font_size_axes),
 )
 # Show the figure
 fig.show()
-fig.write_image('temp.png',scale=2)
+fig.write_image('../figures/fig3_cobweb_exp.png',scale=2)
 print('Figure Saved!')

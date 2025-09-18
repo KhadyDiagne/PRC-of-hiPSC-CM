@@ -5,25 +5,17 @@ Created on Sun Jul 27 13:00:17 2025
 
 @author: khady
 """
-import sys
-import plotly.graph_objects as go
+
 from plotly.subplots import make_subplots
-from PIL import Image
 import plotly.express as px
 cols = px.colors.qualitative.Plotly
 import numpy as np
-import pickle
-import pandas as pd
 import plotly.io as pio
 pio.renderers.default = 'png'
-# Add the directory where the script is located
-script_path = '/Users/khady/Documents/SCHOOL/PYTHON/GWU FIGS/PAPER/TMB/Archive'
-sys.path.append(script_path)
 
 # Now you can import like normal
 from make_fig_parasystole_cobweb_standalone import (prc_piecewise_poly, 
                                                     make_cobweb_plot_modpara_delay)
-
 
 #%% Init Fig
 # Define the figure with a grid layout
@@ -124,8 +116,7 @@ fig.update_layout(
 
 )
 fig.show()
-fig.write_image(
-    'temp.png',
+fig.write_image('../figures/fig3_cobweb_clin.png',
     scale=2,
 )
 

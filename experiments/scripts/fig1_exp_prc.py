@@ -3,50 +3,31 @@
 """
 Created on Wed Jun 25 15:04:38 2025
 
-@author: khady
+@author: Khady Diagne
 """
+import numpy as np
+import pandas as pd
 
 import plotly.graph_objects as go
 import plotly.express as px
 cols = px.colors.qualitative.Plotly
 from plotly.subplots import make_subplots
-import numpy as np
-import pickle
-import pandas as pd
+
 import plotly.io as pio
 pio.renderers.default = "png"
-import sys
-import os
 
-
-from functions import prc_2025, prc  # replace with actual function name
-
+from functions import prc  
 
 #%% Load Data
 
-with open('../data/trace.pkl', 'rb') as f:
-    tr = pickle.load(f)
-    
-trace = tr['df']
+trace = pd.read_csv('../data/trace_C5.csv', index_col = 0)
+
+df_prc = pd.read_csv('../data/C5_prc.csv', index_col = 0)
+df_prc['VN']= (df_prc['VN']+0.02) %1 #adjust for delay (need end PRC at (1.1))
 
 
-path = '/Users/khady/Documents/SCHOOL/PYTHON/ENTCHEVA - GWU/DATA/2023-08-29/PATTERNS/'
-prc_C5 = pd.read_csv(path+'df_prc_norm_C5_10ms_total.csv', index_col = 0)
-df_prc = prc_C5.copy()
-df_prc['CL stim (s)']= (df_prc['CL stim (s)']+0.02) %1
-# df_prc['CL (s)'] = df_prc['CL (s)'] -0.0
 #%% Th PRC
-# (S, phi_r, N) = (0.8, 0.71, 35)
-# (m, p, r) = (45, 2.5, 0.75)
-# (ts, te, theta, t_out, t_in, t_lag) = (0.8, 1.96, 0.45, 0, 0, 0.4)
 
-# n = 1000
-# phi = np.linspace(0, 1, n)
-# T = np.zeros(n)
-
-# for i in range(n):
-#     T[i] = prc_2025(phi[i], m, p, r, S, phi_r, N) 
-#%%
 (A, pr, B, S) = (60, 0.71, 50, 0.8)
 n = 1000
 phi = np.linspace(0, 1, n)
@@ -54,8 +35,6 @@ T = np.zeros(n)
 
 for i in range(n):
     T[i] = prc(phi[i], A, pr, B, S)
-    
-
 #%% Init Fig
 # Define the figure with a grid layout
 nrow = 10
@@ -102,7 +81,7 @@ typeface = 'Helvetica'
 
 #-----------------AP trace-----------------#
 row, col = 6, 1
-t1, t2 = 23.25, 25.505
+t1, t2 = 19.23, 21.49
 fig.add_trace(go.Scatter(
     x=trace.index, 
     y=trace['CM'], 
@@ -135,8 +114,8 @@ row, col = 7, 1
 
 # Scatter plot for 'Data'
 fig.add_trace(go.Scatter(
-    x=df_prc['CL stim (s)'],
-    y=df_prc['CL (s)'],
+    x=df_prc['VN'],
+    y=df_prc['VN-NV'],
     mode='markers',
     marker=dict(size=marker_size, color='black', symbol = 'circle'),
     name='Experiments',
@@ -201,6 +180,6 @@ fig.update_layout(width=fig_width,
 
 
 
-fig.write_image('temp.png',scale=8)
+fig.write_image('../figures/fig1_prc.png',scale=4)
 # Show the figure
 fig.show()

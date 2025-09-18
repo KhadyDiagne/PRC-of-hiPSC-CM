@@ -7,61 +7,31 @@ Created on Thu Jul 17 19:14:16 2025
 """
 
 #%% Imports
-import sys
-import pandas as pd
+
 import plotly.graph_objects as go
 import plotly.express as px
 cols = px.colors.qualitative.Plotly
 from plotly.subplots import make_subplots
 import numpy as np
-import pickle
 import plotly.io as pio
 pio.renderers.default = "png"
 
-from functions import (parasystole_cl, ps_dotplot, phase_to_time, 
-                       run_forced_oscill, get_period)
-from exp_data_functions import (format_GWU, rois_CL,)   
+from functions import process_exp
+from exp_data_functions import (ibi_labels)   
 
 #%% Load Data
 path = '../data/'
+file = 'C5_10ms_2.txt'
 
-file = 'C5_entrain_10ms_2.txt'
-tau_exp = 0.66
-handle = path + file
-df_OG = pd.read_csv(handle, sep='\t', encoding='utf_16_le')
-
-#% Preprocessing
-HEK_ROI = df_OG.columns[-2]
-CM_ROI = df_OG.columns[-1]
-df = format_GWU(df_OG, HEK_ROI, CM_ROI)
-
-print('Experiment length for {} is {} seconds'.format(file, df.index[-1]))
-
-#% Get CLs
-n_avg = 2
-df_CL, df_tCL = rois_CL(df, thold = 1, r = 0.5, delay = 70, APD_pct = 0.8, n_avg = n_avg)
+df, df_CL, df_tCL = process_exp(path, file)
 nn_max = 2.5
-pm1 = np.mean(df_CL['smooth CM'][df_CL['smooth CM origin'] == 1][df_CL['smooth CM']<=nn_max])
 
-if 'sp' in file: 
-    print('Mean CL = {}, StDev CL = {}'.format(round(df_CL['smooth CM'].mean(), 3), round(df_CL['smooth CM'].std(), 3)))
-    print('Mean APD = {}, StDev APD = {}'.format(round(df_CL['smooth CM APD'][df_CL['smooth CM APD']>0.1].mean(), 3), round(df_CL['smooth CM APD'][df_CL['smooth CM APD']>0.1].std(), 3)))
+pm1 = np.mean(df_CL['CM'][df_CL['CM origin'] == 1][df_CL['CM']<=nn_max])
+tau_exp = 0.66
 
-df_ps = parasystole_cl(df_tCL, delta = 0)
+df_ps = ibi_labels(df_tCL, delta = 0)
 df_ps = df_ps.iloc[1:].reset_index(drop=True)
-#%% Run Sim
 
-tau = tau_exp
-te = pm1
-# tau = 0.54
-# te = 2.4
-phi_list, rotation = run_forced_oscill(phi_0 = 0.572, t = 5000, t_trans = 4000, 
-                                       tau = tau, A = 60, pr = 0.71, B = 50, S = 0.80, var_gauss=0)
-
-df_beats, frac_V = phase_to_time(phi_list[4000:], tau, te)
- #period finding sensitivity
-per = get_period(phi_list, t_trans=4000,s=10**(-10))
-print(f'the period is {per}')
 #%% Init Fig
 # Define the figure with a grid layout
 nrow = 10
@@ -100,7 +70,6 @@ color_map = {
 }
 
 df_ps['color'] = [color_map[k] for k in df_ps['Type']]
-df_beats['color'] = [color_map[k] for k in df_beats['Type']]
 #%% Select Plotting Params
 t_plot =7
 params = {'title': '',
@@ -122,7 +91,7 @@ ylim_tr = params['ylim_tr']
 
 fig.add_trace(go.Scatter(
     x=df.index,
-    y=df['CM sph'],
+    y=df['raw CM'],
     mode='lines',
     line=dict(color='black', width=1),
     name="smooth CM",
@@ -190,15 +159,6 @@ fig.update_xaxes(range=xlim_exp,
 
 #%% Overall Layout
 
-# row1 = [0.6, 0.98]
-# row2 = [0.3, 0.58]
-# row3 = [0.0, 0.28]
-# fig.update_layout(
-#     yaxis=dict(domain=row1),  # Row 1
-#     yaxis2=dict(domain=row2),  # Row 2 
-#     yaxis3=dict(domain=row3),  # Row 3
-
-#     )
 fig.update_layout(width=fig_width,
                   height=fig_height,
                   # width=650,
@@ -213,18 +173,13 @@ fig.update_layout(width=fig_width,
                       )
 
 
-fig.write_image('temp.png',scale=8)
+fig.write_image('../figures/fig1_trace.png',scale=8)
 # Show the figure
 fig.show()
 
 
 #%%
-# # Import image with Pil to assert dpi and export - this assigns correct
-# # dimensions in mm for fig1ure.
-# from PIL import Image
-# img = Image.open('temp.png')
-# dpi=96*8 # (default dpi) * (scaling factor)
-# img.save('fig1_PS21.png', dpi=(dpi,dpi))
+
 
 
 

@@ -18,19 +18,11 @@ import pickle
 import plotly.io as pio
 pio.renderers.default = "png"
 
-from functions import (parasystole_cl, ps_dotplot, phase_to_time, 
+from functions import ( ps_dotplot, phase_to_time, 
                        run_forced_oscill, get_period, process_exp)
 
-from exp_data_functions import (format_GWU, rois_CL,)   
+from exp_data_functions import (format_GWU, rois_CL,ibi_labels,)   
 
-#%% Load Data
-
-# path = '/Users/khady/Documents/SCHOOL/PhD/LABS/ENTCHEVA/MP/100124/pair 1/'
-
-
- #period finding sensitivity
-# per = get_period(phi_list, t_trans=4000,s=10**(-10))
-# print(f'the period is {per}')
 #%% Init Fig
 # Define the figure with a grid layout
 
@@ -74,7 +66,7 @@ color_map = {
 t_plot =32
 
 list_params = [
-    {'file': 'C5_entrain_10ms_2.txt', 'tau_exp': 0.38,
+    {'file': 'C5_10ms_2.txt', 'tau_exp': 0.38,
      'title':  '𝜏 = 0.38',
           'N:M': '(5:2)',
           # 'xlim_exp': [505, 505+t_plot], 
@@ -84,7 +76,7 @@ list_params = [
           'xlim_sim': [244, 244 + t_plot],
           
           },
-    {'file': 'C5_entrain_10ms_2.txt', 'tau_exp': 0.53,
+    {'file': 'C5_10ms_2.txt', 'tau_exp': 0.53,
      'title': '𝜏 = 0.53',
           'N:M': '(2:1)',
           # 'xlim_exp': [505, 505+t_plot], 
@@ -94,7 +86,7 @@ list_params = [
           'xlim_sim': [245.5, 245.5 + t_plot],
           
           },
-    {'file': 'C5_entrain_10ms_2.txt', 'tau_exp': 0.66,
+    {'file': 'C5_10ms_2.txt', 'tau_exp': 0.66,
      'title': '𝜏 = 0.66',
           'N:M': '(3:2)',
           # 'xlim_exp': [505, 505+t_plot], 
@@ -104,7 +96,7 @@ list_params = [
           'xlim_sim': [245.8, 245.8 + t_plot],
           
           },
-    {'file': 'C5_ps_R_1.12.txt', 'tau_exp': 1.2,
+    {'file': 'C5_tau_1.2.txt', 'tau_exp': 1.2,
      'title': '𝜏 = 1.20',
           'N:M': '(aperiodic)',
             'xlim_exp': [396.4, 396.4+t_plot],
@@ -114,7 +106,7 @@ list_params = [
           'xlim_sim': [270.6, 270.6 + t_plot],
           
           },
-    {'file': 'C5_ps_R_1.7.txt', 'tau_exp': 1.74,
+    {'file': 'C5_tau_1.74.txt', 'tau_exp': 1.74,
      'title': '𝜏 = 1.74',
           'N:M': '(8:14)',
             'xlim_exp': [330, 330 + t_plot], 
@@ -126,49 +118,18 @@ list_params = [
           }
     ]
 
-# params = {'title': '\u03C4 = 2.42',
-#           'xlim_exp': [416.2, 416.2+t_plot], 
-#           'ylim_tr': [-0.5, 2.5],
-#           'ylim_dot': [0, 2.5],
-#           'xlim_sim': [244, 244 + t_plot],
-          
-#           }
-
-# params = {'title': '\u03C4 = 0.38',
-#           'xlim_exp': [743, 742+t_plot], 
-#           'ylim_tr': [-0.8, 2.9],
-#           'ylim_dot': [0, 2.5],
-#           'xlim_sim': [244, 244 + t_plot],
-          
-#           }
-
-# params = {'title': '\u03C4 = 0.29',
-#           'xlim_exp': [803, 803+t_plot], 
-#           'ylim_tr': [-0.8, 2.9],
-#           'ylim_dot': [0, 2.5],
-#           'xlim_sim': [244, 244 + t_plot],
-          
-#           }
-
-# params = {'title': '\u03C4 = 0.84',
-#           'xlim_exp': [268, 268+t_plot], 
-#           'ylim_tr': [-0.5, 2.9],
-#           'ylim_dot': [0, 2.5],
-#           'xlim_sim': [245.5, 245.5 + t_plot],
-          
-#           }
 
 #%%
-path = '/Users/khady/Documents/SCHOOL/PYTHON/ENTCHEVA - GWU/DATA/2023-08-29/DATA/'
+path = '../data/'
 nn_max = 2.5
 for idx, params in enumerate(list_params):
     file = params['file']
     tau_exp = params['tau_exp']
     #load Data
     df, df_CL, df_tCL = process_exp(path, file)
-    pm1 = np.mean(df_CL['smooth CM'][df_CL['smooth CM origin'] == 1][df_CL['smooth CM']<=nn_max])
+    pm1 = np.mean(df_CL['CM'][df_CL['CM origin'] == 1][df_CL['CM']<=nn_max])
     # pm1 = 2.4
-    df_ps = parasystole_cl(df_tCL, delta = 0)
+    df_ps = ibi_labels(df_tCL, delta = 0)
     df_ps = df_ps.iloc[1:].reset_index(drop=True)
     df_ps['color'] = [color_map[k] for k in df_ps['Type']]
     
@@ -317,7 +278,7 @@ fig.update_layout(width=fig_width,
                   # height=800,
                   template="simple_white",
                  # plot_bgcolor='white', 
-                # paper_bgcolor='white'
+                 # paper_bgcolor='white'
                   font=dict(family=typeface, size=font_size_ticks),
                   margin=dict(l=10, r=10, t=50, b=10),
                   showlegend=False,
@@ -325,18 +286,11 @@ fig.update_layout(width=fig_width,
                       )
 
 
-fig.write_image('temp.png',scale=8)
+fig.write_image('../figures/fig1_ibi.png',scale=8)
 # Show the figure
 fig.show()
 
 
-#%%
-# # Import image with Pil to assert dpi and export - this assigns correct
-# # dimensions in mm for fig1ure.
-# from PIL import Image
-# img = Image.open('temp.png')
-# dpi=96*8 # (default dpi) * (scaling factor)
-# img.save('fig1_PS21.png', dpi=(dpi,dpi))
 
 
 

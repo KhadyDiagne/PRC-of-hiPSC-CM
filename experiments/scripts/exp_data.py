@@ -21,7 +21,7 @@ from exp_data_functions import (format_GWU, rois_CL, ibi_labels, extract_prc, pl
 #%% Load Data
 
 path = '../data/'
-file = 'C5_10ms_2.txt'
+file = 'C5_tau_2.33.txt'
 
 handle = path + file
 df_raw = pd.read_csv(handle, sep='\t', encoding='utf_16_le')
@@ -36,8 +36,7 @@ print('Experiment length for {} is {} seconds'.format(file, df_filt.index[-1]))
 
 #203.15 frames/s
 frate = 203.15
-t1 = 80
-t2 = 100
+t1, t2 = 19.23, 21.49
 
 ax = df_filt.plot(#'Time (s)', 
         y=['CM', 'HEK stim' ],
@@ -52,6 +51,9 @@ ax = df_filt.plot(#'Time (s)',
         )
 
 plt.show()
+#%% Save Trace
+
+# df_filt.to_csv('../data/trace_C5.csv')
 #%% Get interbeat intervals (IBI)
 
 df_CL, df_tCL = rois_CL(df_filt, thold = 1, r = 0.5, delay = 70, n_avg = 2) 
@@ -65,4 +67,10 @@ print(f'hiPSC-CM cycle length is about {round(iCL,2)}s')
 plot_ibi(df_type, xlim = [10, 500], ylim = [0, 3], title = file)
 #%% Get phase-resetting curve (PRC)
 df_prc = extract_prc(df_CL, df_tCL)
-plot_prc(df_prc/iCL, file, xlim = [0,1], ylim = [0.7, 1.3])
+df_prc = df_prc/iCL
+plot_prc(df_prc, file, xlim = [0,1], ylim = [0.7, 1.3])
+
+#%%
+# df_prc_C5_total = df_prc.copy()
+# df_prc_C5_total = pd.concat([df_prc_C5_total, df_prc], ignore_index=True)
+df_prc_C5_total.to_csv('../data/C5_prc.csv')

@@ -3,7 +3,7 @@
 """
 Created on Tue Jul 22 18:33:58 2025
 
-@author: khady
+@author: Khady Diagne
 """
 
 #%% Imports
@@ -22,45 +22,13 @@ from functions import (prc, parasystole_cl, ps_dotplot, phase_to_time,
                        run_forced_oscill, get_period, get_phis, process_exp)
 
 
- #%% Load Exp
-# path = '/Users/khady/Documents/SCHOOL/PYTHON/ENTCHEVA - GWU/DATA/2023-08-29/DATA/'
-# # path = '/Users/khady/Documents/SCHOOL/PhD/LABS/ENTCHEVA/MP/100124/pair 1/'
-# data_dict = {}
-
-# file = 'C5_ps_R_1.7.txt'
-# tau_exp = 1.74
-# df_CL, df_tCL = process_exp(path, file)
-# data_dict['1.74'] = get_phis(df_tCL, df_CL, te = 2.24).dropna().reset_index(drop=True)
-
-# file = 'C5_ps_R_1.12.txt'
-# tau_exp = 1.2
-# df_CL, df_tCL = process_exp(path, file)
-# data_dict['1.2'] = get_phis(df_tCL, df_CL, te = 2.14).dropna().reset_index(drop=True)
-
-# file = 'C5_ps_R_2.33.txt'
-# tau_exp = 2.42
-# df_CL, df_tCL = process_exp(path, file)
-# data_dict['2.42'] = get_phis(df_tCL, df_CL, te = 2.18).dropna().reset_index(drop=True)
-
-# file = 'C5_entrain_10ms_2.txt'
-# df_CL, df_tCL = process_exp(path, file)
-# df_phis = get_phis(df_tCL, df_CL, te = 2.4).dropna().reset_index(drop=True)
-# split = {}
-# exp_taus = [0.28,  0.38,  0.43,  0.46,  0.49,  0.53,  0.59,  
-#             0.66,  0.724, 0.83,  0.914,  1.05,  1.2 ,  1.45]    
-# for tau in exp_taus:
-#     df = df_phis[abs(df_phis['tau'] - tau) < 0.01].sort_values(by = ['Time (s)'])
-#     # if len(df)>20: data_dict[tau] = df
-#     data_dict[tau] = df
-# #% Save data 
-# with open('exp_data.pkl', 'wb') as f:
-#     pickle.dump(data_dict, f)
+ 
 #%% Load Data
-path = './fig3_data/'
+path = '../data/'
 with open(path+'bifdiag_stim_oscill.pkl', 'rb') as f:
-    dict_bifdiag = pickle.load(f)
+    dict_bifdiag = pickle.load(f) #to save runtime... see run_bifdiag_stim_oscill.py
 with open(path+'exp_data.pkl', 'rb') as f:
-    data_dict = pickle.load(f)
+    data_dict = pickle.load(f) #experimental phi values with get_phis() in functions.py
 #%% Init Figure
 nrow = 1
 ncol = 1
@@ -178,7 +146,7 @@ title_font=dict(size=font_size_axes),
 )
 # Show the figure
 fig.show()
-fig.write_image('temp.png',scale=2)
+fig.write_image('../figures/fig3_bifdiag_exp.png',scale=4)
 print('Figure Saved!')
     
     

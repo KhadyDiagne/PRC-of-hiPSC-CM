@@ -3,7 +3,7 @@
 """
 Created on Sun Jul 27 15:11:11 2025
 
-@author: khady
+@author: Khady Diagne
 """
 import sys
 import plotly.graph_objects as go
@@ -17,17 +17,10 @@ import pandas as pd
 import plotly.io as pio
 pio.renderers.default = 'png'
 
-# Add the directory where the script is located
-script_path = '/Users/khady/Documents/SCHOOL/PYTHON/GWU FIGS/PAPER/TMB/Archive'
-sys.path.append(script_path)
-
-# Now you can import like normal
-
-
 #%% Load Data
-path = './fig3_data/'
+path = '../data/'
 with open(path+'bifdiag_parasystole.pkl', 'rb') as f:
-    dict_bifdiag = pickle.load(f)
+    dict_bifdiag = pickle.load(f) # see make_fig_parasystole_bifurcation_standalone.py
 bifurcation_x, bifurcation_y = dict_bifdiag['tau'], dict_bifdiag['phi']
 
 #%% Init Figure
@@ -121,5 +114,5 @@ title_font=dict(size=font_size_axes),
 )
 # Show the figure
 fig.show()
-fig.write_image('temp.png',scale=2)
+fig.write_image('../figures/fig3_bifdiag_clin.png',scale=2)
 print('Figure Saved!')
