@@ -5,15 +5,13 @@ Created on Sun Jul 27 15:11:11 2025
 
 @author: Khady Diagne
 """
-import sys
+
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
-from PIL import Image
 import plotly.express as px
 cols = px.colors.qualitative.Plotly
 import numpy as np
 import pickle
-import pandas as pd
 import plotly.io as pio
 pio.renderers.default = 'png'
 
@@ -114,5 +112,5 @@ title_font=dict(size=font_size_axes),
 )
 # Show the figure
 fig.show()
-fig.write_image('../figures/fig3_bifdiag_clin.png',scale=2)
+fig.write_image('../figures/fig3C_bifdiag_clin.png',scale=2)
 print('Figure Saved!')

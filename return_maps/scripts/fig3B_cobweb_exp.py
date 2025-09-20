@@ -192,5 +192,5 @@ title_font=dict(size=font_size_axes),
 )
 # Show the figure
 fig.show()
-fig.write_image('../figures/fig3_cobweb_exp.png',scale=2)
+fig.write_image('../figures/fig3B_cobweb_exp.png',scale=2)
 print('Figure Saved!')

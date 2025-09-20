@@ -1,3 +1,5 @@
+% Get PRC as conductance of current X is varied (Fig4C)
+
 clc, clear
 options = odeset('MaxStep',1e-3,'InitialStep',2e-5);
 % Original initial state - run the simulations for 800s
@@ -18,19 +20,19 @@ stim_end = 1000.0;   % second
 %%
 % Current blockers
 tDrugApplication = 0;
-INaFRedMed = 1;  %ok
-INaLRedMed = 1; % ok - no effect!
-ICaLRedMed = 1; %ok - some effect
-IKrRedMed  = 1; %ok
-IKsRedMed  = 1; % ok - no effect!
-IK1RedMed = 1; %ok - non monotonic effect!
-INaCaRedMed = 1; %ok    
-IfRedMed = 1; %ok
-ItoRedMed = 1;%ok
-INaKRedMeds = 0.4:0.05:1.4;
-% 
-% temps = [21, 25, 29, 33, 37, 41];
+INaFRedMed = 1;  
+INaLRedMed = 1; 
+ICaLRedMed = 1; 
+IKrRedMed  = 1; 
+IKsRedMed  = 1; 
+IK1RedMed = 1; 
+INaCaRedMed = 1;     
+IfRedMed = 1; 
+ItoRedMed = 1;
+INaKRedMeds = 0.4:0.05:1.4; %pick values of conductance magnitude to loop through 
+
 prc_dict = containers.Map('KeyType', 'double', 'ValueType', 'any');
+%**edit accordingly to current modified**
 ss = table(INaKRedMeds', [zeros(size(INaKRedMeds))]', [zeros(size(INaKRedMeds))]', 'VariableNames', {'Current', 'CL', 'APD'});
 
 vm_thold = -0.04;
@@ -150,7 +152,7 @@ title('');
 hold off;
  %% Save
 function saveTablesAsCSV(dict)
- path = "/Users/khady/Documents/SCHOOL/PYTHON/GWU FIGS/currents_0625/";
+ path = "../data/currents_0625/";
     % Extract dictionary keys
     keysArr = dict.keys;
 
@@ -162,7 +164,7 @@ function saveTablesAsCSV(dict)
         tbl = dict(keyStr); 
 
         % Construct filename
-        filename = path+ "dict_prc_INaK" + keyStr + ".csv";
+        %filename = path+ "dict_prc_INaK" + keyStr + ".csv"; %save for right current
 
         % Save table as CSV
         if istable(tbl)
@@ -172,6 +174,6 @@ function saveTablesAsCSV(dict)
 
     end
 end
-dict_prc = dictionary(prc_dict.keys, prc_dict.values);
-saveTablesAsCSV(prc_dict)
-fprintf('Data Saved! \n')
+
+%saveTablesAsCSV(prc_dict)
+%fprintf('Data Saved! \n')

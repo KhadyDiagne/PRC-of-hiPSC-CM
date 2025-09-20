@@ -173,7 +173,7 @@ fig.update_layout(width=fig_width,
                       )
 
 
-fig.write_image('../figures/fig1_trace.png',scale=8)
+fig.write_image('../figures/fig1C_trace.png',scale=8)
 # Show the figure
 fig.show()
 

@@ -3,15 +3,13 @@
 """
 Created on Fri Jul  4 19:07:03 2025
 
-@author: khady
+@author: Khady Diagne
 """
 
-import os
+
 import numpy as np
 import pandas as pd
 import pickle
-from natsort import natsorted
-from plotly.colors import sample_colorscale
 from plotly.subplots import make_subplots
 import plotly.io as pio
 pio.renderers.default = "png"
@@ -21,7 +19,6 @@ cols = px.colors.qualitative.Plotly
 cols_prism = px.colors.qualitative.Prism
 
 #%% Load Data
-
 # data_dict = {}
 # path = '../currents_0625/'
 # for filename in os.listdir(path):
@@ -35,7 +32,7 @@ cols_prism = px.colors.qualitative.Prism
 # with open('prc_data_dict.pkl', 'wb') as f:
 #     pickle.dump(data_dict, f)
 
-with open('prc_data_dict.pkl', 'rb') as f:
+with open('../data/prc_data_dict.pkl', 'rb') as f:
     data_dict = pickle.load(f)      
         
 #%% Get discont phase phi_r for each prc
@@ -72,10 +69,11 @@ for substring in df_discont.columns:
                 df_discont.loc[magn, key[:-5]] = phi_discont.iloc[ind]
             else:
                 df_discont.loc[magn, key[:-5]] = 1 #no discont/entrain!
-df_discont.loc[0.7, 'CaL'] = 0.451197  
-df_discont.rename(columns={'NaF': 'Na'}, inplace=True)     
-df_discont.rename(columns={'NaCa': 'NCX'}, inplace=True)      
-#%% Plot all PRCs:
+df_discont.loc[0.7, 'CaL'] = 0.451197  #num error - fixing by hand after seeing prc
+   
+#%% Plot all PRCs - see  PRCs per ion channel
+# from plotly.colors import sample_colorscale
+# from natsort import natsorted
 # colorscale_name  ='Viridis'
 # for substring in df_discont.columns:
 #     # if substring == 'K1':
@@ -110,13 +108,14 @@ df_discont.rename(columns={'NaCa': 'NCX'}, inplace=True)
 #         fig.show()
 
 #%% Tornado
+df_discont.rename(columns={'NaF': 'Na'}, inplace=True)     
+df_discont.rename(columns={'NaCa': 'NCX'}, inplace=True)   
 df_tornado = {}
 for col in df_discont.columns:
     df_tornado[col] = {}
-    df_tornado[col]['low'] = (df_discont[col][0.7] - df_discont[col][1.0]) 
-    df_tornado[col]['high'] = (df_discont[col][1.3] - df_discont[col][1.0])
-   
-        
+    df_tornado[col]['low'] = (df_discont[col][0.7] - df_discont[col][1.0]) # - 30% conductance
+    df_tornado[col]['high'] = (df_discont[col][1.3] - df_discont[col][1.0]) # + 30% conductance
+       
 #make into df
 df = pd.DataFrame.from_dict(df_tornado, orient='index')
 df.reset_index(inplace=True)
@@ -127,31 +126,18 @@ df["max_abs_change"] = df[["low", "high"]].abs().max(axis=1)
 df = df.sort_values("max_abs_change", ascending=False).reset_index(drop=True)
 df.set_index('Current', inplace=True)
 
-
-
 #%% Figure settings
 nrow = 1
 ncol = 2
 fig = make_subplots(
     rows=nrow, cols=ncol,  # Define a (rows x cols)grid
-    # specs=[
-    #     [{"rowspan": 4},    {}],  # 1st row
-    #     [None,              {}],  # 2nd row
-    #     [None,              {}],  # 3rd row
-    #     [None,              {}],  # 4th row
-    # ],
     column_widths=[2.2, 1],
-    # vertical_spacing=0.05,  
     horizontal_spacing=0.09
-    # subplot_titles=['A) Experimental Setup', 'B) Traces at entrainment',
-                    # None, 'C)', None, None, None, None, None],  # Titles for panels
-)
+    )
 
 # # Pixels to mm
 dpi = 100
 mm_to_pixel = dpi/25.4 # 300 dpi, 25.4mm in an inch
-
-# # PRL width of single col fig : 86mm
 
 # # Get width of single panel in pixels
 fig_width = 184*mm_to_pixel # width in mm
@@ -164,16 +150,12 @@ marker_size = 5
 typeface = 'Helvetica'
 linewidth = 2
 
-
-
 #%%
 
 row, col = 1, 1
 
-
 # Plot each column as a line
-plot_order = ['K1',     'CaL',  'Na' ,     'NCX',     'Kr',   'f', ]
-# plot_labels = [r'$K_1$',     'CaL',  'NaF' ,     'NaCa',     'Kr',   'f', ]
+plot_order = ['K1','CaL','Na','NCX','Kr','f']
 
 plot_colors =[cols[0],  cols[2],    cols[1],    cols[3],    cols[4],    cols[5] ]
 for i, c in enumerate(plot_order):
@@ -193,7 +175,6 @@ fig.update_xaxes(
     title=dict(text='Current Magnitude', font=dict(size=font_size_axes)),
     range = [0.4, 1.41], 
     tickvals=np.arange(0.4, 1.45, 0.2),
-    # showticklabels = False, 
     title_standoff = 5,
     showgrid = False, 
     row=row, col=col
@@ -201,36 +182,19 @@ fig.update_xaxes(
 fig.update_yaxes(
     title=dict(text='\u03d5<sub>r</sub>', font=dict(size=font_size_axes)),
     range = [0.35, 1.0], 
-    # autorange ='reversed',
     title_standoff = 10,
     showgrid = False, 
     row = row, col=col
 )
-# fig.add_hline(
-#     y=0.61,
-#     line=dict(color="black", 
-#               dash="dash",
-#               width = 3),
-#     row=row, col=col 
-# )
 
 row, col = 1, 2
-
 for i, c in enumerate(plot_order):
     fig.add_trace(go.Bar(
         x=[df.loc[c]["low"]],
         y=[c],
         orientation='h',
         showlegend = False,
-        # name='-40% Conductance',
         marker_color=plot_colors[i],
-        # marker_pattern = dict(
-        #         shape="\\" ,  # options: "/", "\", "x", "-", "|", "+", ".", " "
-        #         fillmode='overlay',  # or 'replace'
-        #         size=stripe_size,
-        #         fgcolor='black',  # foreground pattern color
-        #         bgcolor=cols[i]  # optional background color
-        #     ),
         opacity=0.6
     ), row = row, col=col)
     
@@ -239,15 +203,7 @@ for i, c in enumerate(plot_order):
         y=[c],
         orientation='h',
         showlegend = False,
-        # name='+40% Conductance',
         marker_color=plot_colors[i],
-        # marker_pattern = dict(
-        #         shape='/',  # options: "/", "\", "x", "-", "|", "+", ".", " "
-        #         fillmode='overlay',  # or 'replace'
-        #         size=stripe_size,
-        #         fgcolor='black',  # foreground pattern color
-        #         bgcolor=cols[i]  # optional background color
-        #     ),
         opacity=1
     ), row = row, col=col)
 
@@ -275,7 +231,6 @@ fig.add_annotation(
     )
 fig.update_xaxes(
     title=dict(text="\u0394\u03d5<sub>r</sub>", font=dict(size=font_size_axes)),
-    # showticklabels = False, 
     title_standoff = 0,
     row=row, col=col
 )
@@ -312,15 +267,13 @@ fig.update_layout(width=fig_width,
                   height=fig_height,
                   template="simple_white",
                   barmode='overlay',
-                 # plot_bgcolor='white', 
-                # paper_bgcolor='white'
                   font=dict(family=typeface, size=font_size_ticks),
                   margin=dict(l=20, r=0, t=10, b=10),
-                  showlegend=True,
-                  
-                  # yaxis=dict(autorange=True)
-        
-                      )
-fig.write_image('temp.png', scale = 3)
+                  showlegend=True
+                  )
 fig.show()
+
+#%% Save Image
+fig.write_image('../figures/fig4C_discont_tornado.png', scale = 3)
+
 

@@ -3,7 +3,7 @@
 """
 Created on Thu Jul 17 19:14:16 2025
 
-@author: khady
+@author: Khady Diagne
 """
 
 #%% Imports
@@ -286,7 +286,7 @@ fig.update_layout(width=fig_width,
                       )
 
 
-fig.write_image('../figures/fig1_ibi.png',scale=8)
+fig.write_image('../figures/fig1D_ibi.png',scale=8)
 # Show the figure
 fig.show()
 

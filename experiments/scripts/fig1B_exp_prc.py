@@ -180,6 +180,6 @@ fig.update_layout(width=fig_width,
 
 
 
-fig.write_image('../figures/fig1_prc.png',scale=4)
+fig.write_image('../figures/fig1B_prc.png',scale=4)
 # Show the figure
 fig.show()

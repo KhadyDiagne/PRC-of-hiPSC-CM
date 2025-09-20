@@ -5,6 +5,10 @@
 % This software is provided for NON-COMMERCIAL USE ONLY 
 % (read the license included in the zip file).
 
+
+% Edited by Khady Diagne in July 2025 (added q10 coeffs for temperature
+% considerations according Table S1 of Paci 2020, and made all current conductances variables xxRedMed)
+
 function [dY, dati] = Paci2020(time, Y, stimFlag, tDrugApplication, ...
     INaFRedMed, INaLRedMed, ICaLRedMed, IKrRedMed, IKsRedMed, IK1RedMed, ItoRedMed, INaCaRedMed,INaKRedMed, IfRedMed, ...
     stim_amplitude, stim_frequency, stim_start, stim_end, stim_duration, temp)

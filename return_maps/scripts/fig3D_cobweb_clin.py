@@ -13,9 +13,7 @@ import numpy as np
 import plotly.io as pio
 pio.renderers.default = 'png'
 
-# Now you can import like normal
-from make_fig_parasystole_cobweb_standalone import (prc_piecewise_poly, 
-                                                    make_cobweb_plot_modpara_delay)
+from make_fig_parasystole_cobweb_standalone import (prc_piecewise_poly, make_cobweb_plot_modpara_delay)
 
 #%% Init Fig
 # Define the figure with a grid layout
@@ -116,7 +114,7 @@ fig.update_layout(
 
 )
 fig.show()
-fig.write_image('../figures/fig3_cobweb_clin.png',
+fig.write_image('../figures/fig3D_cobweb_clin.png',
     scale=2,
 )
 

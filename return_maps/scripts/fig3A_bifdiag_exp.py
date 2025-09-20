@@ -7,8 +7,7 @@ Created on Tue Jul 22 18:33:58 2025
 """
 
 #%% Imports
-import sys
-import pandas as pd
+
 import plotly.graph_objects as go
 import plotly.express as px
 cols = px.colors.qualitative.Plotly
@@ -18,11 +17,6 @@ import pickle
 import plotly.io as pio
 pio.renderers.default = "png"
 
-from functions import (prc, parasystole_cl, ps_dotplot, phase_to_time, 
-                       run_forced_oscill, get_period, get_phis, process_exp)
-
-
- 
 #%% Load Data
 path = '../data/'
 with open(path+'bifdiag_stim_oscill.pkl', 'rb') as f:
@@ -97,7 +91,7 @@ for tau,exp in data_dict.items():
     fig.add_trace(
         go.Scatter(
             x=[tau] * len(exp[-n_phi :]),
-            y=exp['phi'].iloc[-n_phi :]+0.02,
+            y=exp['phi'].iloc[-n_phi :]+0.02, #same delay as for prc
             mode='markers',
             marker=dict(size=exp_size, 
                         color=cols[0], 
@@ -146,7 +140,7 @@ title_font=dict(size=font_size_axes),
 )
 # Show the figure
 fig.show()
-fig.write_image('../figures/fig3_bifdiag_exp.png',scale=4)
+fig.write_image('../figures/fig3A_bifdiag_exp.png',scale=4)
 print('Figure Saved!')
     
     
