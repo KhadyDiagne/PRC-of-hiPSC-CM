@@ -19,7 +19,6 @@ pio.renderers.default = "png"
 #%% Load Data
 
     #default PRC  
-# trace = pd.read_csv('../data/trace_sim.csv', index_col = 0)
 df_prc  = pd.read_csv('../data/sim_prc_default.csv')
 iCL = 1.712 #ss cycle length of the modeled cell (Paci 2020)
 
